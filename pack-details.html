@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cramp Crave — Pack Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET & VARIABLES ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:       #C8102E;
+  --red-deep:  #96001A;
+  --red-soft:  #E03050;
+  --red-pale:  #FFF2F4;
+  --red-light: #FDEAED;
+  --red-blush: #FAD7DC;
+  --white:     #FFFFFF;
+  --off-white: #FFFAFB;
+  --border:    rgba(200,16,46,0.13);
+  --text-dark: #2E0A14;
+  --text-mid:  #7A2030;
+  --text-soft: #AA6070;
+  --shadow:    0 8px 40px rgba(200,16,46,0.10);
+  --shadow-lg: 0 24px 70px rgba(200,16,46,0.18);
+  --radius:    22px;
+  --ease:      0.42s cubic-bezier(0.16,1,0.3,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--red-pale);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Dot pattern */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(200,16,46,0.055) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none; z-index: 0;
+}
+
+/* Floating blobs */
+.blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+
+.blob-1 {
+  width: 500px; height: 500px; top: -160px; right: -160px;
+  background: radial-gradient(circle, var(--red-blush) 0%, transparent 68%);
+  animation: floatBlob 9s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 380px; height: 380px; bottom: -120px; left: -120px;
+  background: radial-gradient(circle, var(--red-light) 0%, transparent 70%);
+  animation: floatBlob 11s ease-in-out infinite reverse;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%       { transform: translate(-16px,16px) scale(1.06); }
+}
+
+/* ── NAVBAR ────────────────────────────────────── */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 5%; height: 66px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1.5px solid var(--border);
+  box-shadow: 0 2px 20px rgba(200,16,46,0.07);
+}
+
+.navbar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 5%; right: 5%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  opacity: 0.3;
+}
+
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+.nav-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; box-shadow: 0 4px 14px rgba(200,16,46,0.32);
+}
+
+.nav-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600; color: var(--red-deep);
+}
+
+.nav-sub {
+  font-size: 9px; color: var(--text-soft);
+  letter-spacing: 2.5px; text-transform: uppercase;
+}
+
+.back-nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 20px;
+  background: var(--white); color: var(--red);
+  border: 1.5px solid var(--border); border-radius: 999px;
+  text-decoration: none; font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  box-shadow: var(--shadow); transition: var(--ease);
+  cursor: pointer;
+}
+
+.back-nav-btn:hover {
+  transform: translateY(-2px); color: var(--red-deep);
+  border-color: rgba(200,16,46,0.28); box-shadow: var(--shadow-lg);
+}
+
+/* ── MAIN ──────────────────────────────────────── */
+.main {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto;
+  padding: 2.5rem 2rem 5rem;
+}
+
+/* ── PACK HERO ─────────────────────────────────── */
+.pack-hero {
+  text-align: center; margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s ease forwards; opacity: 0;
+}
+
+.pack-badge {
+  display: inline-block;
+  background: var(--red-light);
+  color: var(--red-deep);
+  font-size: 10px; font-weight: 700;
+  padding: 5px 16px; border-radius: 999px;
+  border: 1px solid var(--border);
+  letter-spacing: 2.5px; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.pack-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 500; color: var(--red-deep);
+  line-height: 1.2; margin-bottom: 0.5rem;
+}
+
+.pack-title::after {
+  content: ' ✦';
+  font-size: 20px; color: var(--red-soft); opacity: 0.55;
+}
+
+.pack-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 15px;
+  color: var(--text-soft); margin-bottom: 1.5rem;
+}
+
+/* ── SUMMARY STRIP ─────────────────────────────── */
+.summary-strip {
+  display: flex; justify-content: center;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;
+  animation: fadeUp 0.6s 0.1s ease forwards; opacity: 0;
+}
+
+.summary-chip {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 999px; padding: 10px 22px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--text-mid);
+  box-shadow: var(--shadow);
+}
+
+.summary-chip span:first-child { font-size: 16px; }
+.summary-chip strong { color: var(--red-deep); font-size: 15px; }
+
+/* ── ITEMS GRID ────────────────────────────────── */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+}
+
+.item-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.6rem 1.8rem;
+  transition: var(--ease);
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.55s ease forwards;
+  opacity: 0;
+}
+
+/* Blush top stripe on hover */
+.item-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red-deep), var(--red-soft));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Blush corner glow */
+.item-card::after {
+  content: '';
+  position: absolute; bottom: -20px; right: -20px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle, var(--red-blush) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(200,16,46,0.22);
+}
+
+.item-card:hover::before { transform: scaleX(1); }
+.item-card:hover::after  { opacity: 1; }
+
+/* Item icon */
+.item-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--red-light);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.item-card:hover .item-icon { transform: scale(1.1) rotate(-5deg); }
+
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 500;
+  color: var(--text-dark); margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.item-qty {
+  font-size: 12px; color: var(--text-soft);
+  font-weight: 500; margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 5px;
+}
+
+.item-price {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.price-tag {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--red-deep);
+}
+
+.price-label {
+  font-size: 10px; font-weight: 700;
+  color: var(--text-soft); letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── ORDER FOOTER ──────────────────────────────── */
+.order-footer {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 3rem;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 2rem;
+  animation: fadeUp 0.6s 0.3s ease forwards; opacity: 0;
+  position: relative; overflow: hidden;
+}
+
+/* Red accent left border */
+.order-footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--red), var(--red-soft));
+  border-radius: 4px 0 0 4px;
+}
+
+.total-section { }
+
+.total-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--text-soft); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+
+.total-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 500;
+  color: var(--red-deep); line-height: 1;
+}
+
+.total-items {
+  font-size: 13px; color: var(--text-soft);
+  margin-top: 4px; font-weight: 300;
+  font-family: 'Playfair Display', serif; font-style: italic;
+}
+
+.footer-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+.proceed-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-soft) 100%);
+  color: white; border: none; border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgba(200,16,46,0.38);
+  transition: var(--ease);
+  position: relative; overflow: hidden;
+}
+
+.proceed-btn::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transition: left 0.6s ease;
+}
+
+.proceed-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(200,16,46,0.52);
+}
+
+.proceed-btn:hover::before { left: 130%; }
+
+/* ── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 700px) {
+  .navbar { padding: 0 1rem; }
+  .nav-sub { display: none; }
+  .main { padding: 1.5rem 1rem 4rem; }
+  .order-footer { flex-direction: column; text-align: center; padding: 2rem; }
+  .order-footer::before { display: none; }
+  .footer-actions { justify-content: center; width: 100%; }
+  .proceed-btn { width: 100%; justify-content: center; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="packages.php" class="nav-brand">
+    <div class="nav-logo">🌸</div>
+    <div>
+      <div class="nav-title">Cramp Crave</div>
+      <div class="nav-sub">Care Through Nutrition</div>
+    </div>
+  </a>
+  <button class="back-nav-btn" onclick="javascript:history.back()">← Back</button>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Pack Hero -->
+  <div class="pack-hero">
+    <div class="pack-badge" id="packBadge">Loading...</div>
+    <h1 class="pack-title" id="packTitle"></h1>
+    <p class="pack-subtitle">— everything your body needs, beautifully curated</p>
+  </div>
+
+  <!-- Summary Strip -->
+  <div class="summary-strip" id="summaryStrip">
+    <div class="summary-chip">
+      <span>📦</span>
+      <span>Items: <strong id="itemCount">—</strong></span>
+    </div>
+    <div class="summary-chip">
+      <span>💰</span>
+      <span>Total: <strong id="totalDisplay">—</strong></span>
+    </div>
+    <div class="summary-chip">
+      <span>🚚</span>
+      <span>Free Delivery</span>
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  <div class="items-grid" id="productList"></div>
+
+  <!-- Order Footer -->
+  <div class="order-footer">
+    <div class="total-section">
+      <div class="total-label">Order Total</div>
+      <div class="total-value" id="totalValue">₹—</div>
+      <div class="total-items" id="totalSubline">— items in this pack</div>
+    </div>
+    <div class="footer-actions">
+      <button class="proceed-btn" onclick="goToAddress()">
+        Proceed to Payment &nbsp;✦
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* ── DATA ──────────────────────────────────────── */
+const data = {
+  irregular:{
+    "1day":{title:"Irregular Periods",pack:"1 Day Pack",items:[
+      ["Roasted Makhana","30g",40,"🌾"],
+      ["Seed Cycling Mix (Pumpkin + Flax)","30g",35,"🌱"],
+      ["Dark Chocolate (70%)","15g",30,"🍫"],
+      ["Black Raisins","30g",25,"🍇"],
+      ["Fennel Herbal Tea","20g",20,"🍵"]
+    ]},
+    "3day":{title:"Irregular Periods",pack:"3 Day Pack",items:[
+      ["Roasted Makhana","90g",110,"🌾"],
+      ["Seed Cycling Mix","90g",100,"🌱"],
+      ["Dark Chocolate","45g",90,"🍫"],
+      ["Black Raisins","90g",80,"🍇"],
+      ["Fennel Herbal Tea","6g",25,"🍵"],
+      ["Almonds","30g",40,"🥜"],
+      ["Walnuts","30g",45,"🌰"],
+      ["Low GI Dried Fruit Mix","60g",70,"🍒"],
+      ["Cinnamon Detox Tea","6g",30,"🍵"],
+      ["Flaxseed Powder","30g",25,"🌿"]
+    ]},
+    "5day":{title:"Irregular Periods",pack:"5 Day Pack",items:[
+      ["Roasted Makhana","150g",180,"🌾"],
+      ["Seed Cycling Mix","150g",160,"🌱"],
+      ["Dark Chocolate","75g",140,"🍫"],
+      ["Black Raisins","150g",120,"🍇"],
+      ["Fennel Herbal Tea","10g",40,"🍵"],
+      ["Almonds","50g",70,"🥜"],
+      ["Walnuts","50g",80,"🌰"],
+      ["Low GI Dried Fruit Mix","100g",110,"🍒"],
+      ["Flaxseed Powder","60g",50,"🌿"],
+      ["Oats Energy Mix","150g",90,"🌾"],
+      ["Beetroot Powder","50g",45,"🥗"],
+      ["Dry Dates Powder","100g",70,"🌴"],
+      ["Sesame Energy Bites","80g",95,"✨"],
+      ["Ginger Turmeric Herbal Tea","10g",40,"🍵"]
+    ]}
+  },
+  pcod:{
+    "1day":{title:"PCOD Care",pack:"1 Day Pack",items:[
+      ["Seed Cycling Mix","25g",30,"🌱"],
+      ["Roasted Makhana","30g",40,"🌾"],
+      ["Almonds","20g",35,"🥜"],
+      ["Dark Chocolate","15g",25,"🍫"],
+      ["Cinnamon Herbal Tea","2g",15,"🍵"]
+    ]},
+    "3day":{title:"PCOD Care",pack:"3 Day Pack",items:[
+      ["Seed Cycling Mix","75g",90,"🌱"],
+      ["Roasted Makhana","90g",110,"🌾"],
+      ["Almonds","60g",85,"🥜"],
+      ["Dark Chocolate","45g",80,"🍫"],
+      ["Cinnamon Herbal Tea","6g",25,"🍵"],
+      ["Walnuts","30g",45,"🌰"],
+      ["Chia Seeds","25g",35,"🌿"],
+      ["Low GI Dry Fruit Mix","60g",70,"🍒"],
+      ["Flaxseed Powder","30g",25,"🌿"],
+      ["Spearmint Tea","6g",30,"🍵"]
+    ]},
+    "5day":{title:"PCOD Care",pack:"5 Day Pack",items:[
+      ["Seed Cycling Mix","125g",140,"🌱"],
+      ["Roasted Makhana","150g",180,"🌾"],
+      ["Almonds","100g",120,"🥜"],
+      ["Dark Chocolate","75g",140,"🍫"],
+      ["Cinnamon Herbal Tea","10g",40,"🍵"],
+      ["Walnuts","50g",80,"🌰"],
+      ["Chia Seeds","50g",70,"🌿"],
+      ["Flaxseed Powder","60g",50,"🌿"],
+      ["Oats Energy Mix","150g",90,"🌾"],
+      ["Millet Snack Mix","120g",95,"🌾"],
+      ["Dry Dates Powder","100g",70,"🌴"],
+      ["Sesame Energy Bites","80g",95,"✨"],
+      ["Ginger Turmeric Detox Tea","10g",40,"🍵"]
+    ]}
+  },
+  heavy:{
+    "1day":{title:"Heavy Flow Relief",pack:"1 Day Pack",items:[
+      ["Black Raisins","30g",25,"🍇"],
+      ["Roasted Makhana","30g",40,"🌾"],
+      ["Dates","40g",35,"🌴"],
+      ["Dark Chocolate","15g",30,"🍫"],
+      ["Fennel Tea","2g",15,"🍵"]
+    ]},
+    "3day":{title:"Heavy Flow Relief",pack:"3 Day Pack",items:[
+      ["Black Raisins","90g",70,"🍇"],
+      ["Roasted Makhana","90g",110,"🌾"],
+      ["Dates","120g",95,"🌴"],
+      ["Dark Chocolate","45g",80,"🍫"],
+      ["Fennel Tea","6g",25,"🍵"],
+      ["Almonds","40g",60,"🥜"],
+      ["Pumpkin Seeds","40g",55,"🌿"],
+      ["Beetroot Powder","50g",45,"🥗"],
+      ["Sesame Laddu","100g",90,"✨"],
+      ["Cinnamon-Ginger Tea","6g",30,"🍵"]
+    ]},
+    "5day":{title:"Heavy Flow Relief",pack:"5 Day Pack",items:[
+      ["Black Raisins","150g",120,"🍇"],
+      ["Roasted Makhana","150g",180,"🌾"],
+      ["Dates","200g",150,"🌴"],
+      ["Dark Chocolate","75g",140,"🍫"],
+      ["Fennel Tea","10g",40,"🍵"],
+      ["Almonds","80g",100,"🥜"],
+      ["Pumpkin Seeds","80g",90,"🌿"],
+      ["Beetroot Powder","100g",80,"🥗"],
+      ["Sesame Laddu","200g",160,"✨"],
+      ["Dry Dates Powder","100g",70,"🌴"],
+      ["Iron Rich Dry Fruit Mix","150g",130,"🍒"],
+      ["Spinach Powder","50g",60,"🥗"],
+      ["Oats & Seed Energy Mix","150g",95,"🌾"],
+      ["Pomegranate Bites","120g",110,"🔴"]
+    ]}
+  },
+  normal:{
+    "1day":{title:"Normal Wellness",pack:"1 Day Pack",items:[
+      ["Dark Chocolate","5 PCS",35,"🍫"],
+      ["Seed Cycling Mix (Pumpkin + Flax)","30g",30,"🌱"],
+      ["Urad Dal Laddu","30g",40,"✨"],
+      ["Sprouts Laddu","30g",40,"🌿"],
+      ["Groundnut Chikki","2 PCS",20,"🥜"]
+    ]},
+    "3day":{title:"Normal Wellness",pack:"3 Day Pack",items:[
+      ["Dark Chocolate","10 PCS",60,"🍫"],
+      ["Seed Cycling Mix (Pumpkin + Flax)","30g",30,"🌱"],
+      ["Urad Dal Laddu","30g",40,"✨"],
+      ["Sprouts Laddu","30g",40,"🌿"],
+      ["Groundnut Chikki","30g",25,"🥜"],
+      ["Berries","30g",50,"🫐"],
+      ["Walnuts","30g",45,"🌰"],
+      ["Greek Yogurt","60g",60,"🥛"],
+      ["Fig","10g",20,"🍈"],
+      ["Sesame Chikki","30g",25,"✨"]
+    ]},
+    "5day":{title:"Normal Wellness",pack:"5 Day Pack",items:[
+      ["Dark Chocolate","15 PCS",90,"🍫"],
+      ["Seed Cycling Mix (Pumpkin + Flax)","30g",30,"🌱"],
+      ["Urad Dal Laddu","30g",40,"✨"],
+      ["Sprouts Laddu","30g",40,"🌿"],
+      ["Groundnut Chikki","30g",25,"🥜"],
+      ["Berries","30g",50,"🫐"],
+      ["Walnuts","30g",45,"🌰"],
+      ["Greek Yogurt","60g",60,"🥛"],
+      ["Fig","10g",20,"🍈"],
+      ["Sesame Chikki","30g",25,"✨"],
+      ["Fenugreek Powder","100g",70,"🌿"],
+      ["Dry Dates","80g",60,"🌴"],
+      ["Ginger Turmeric Herbal Tea","10g",40,"🍵"]
+    ]}
+  }
+};
+
+/* ── INIT ──────────────────────────────────────── */
+const params = new URLSearchParams(window.location.search);
+let type = params.get('type') || 'irregular';
+let pack = params.get('pack') || '1day';
+
+if(!data[type]) type = 'irregular';
+if(!data[type][pack]) pack = '1day';
+
+const packData = data[type][pack];
+
+/* Set badge & title */
+document.getElementById('packBadge').textContent = packData.pack;
+document.getElementById('packTitle').textContent = packData.title;
+
+/* Calculate totals */
+const total     = packData.items.reduce((sum, item) => sum + item[2], 0);
+const itemCount = packData.items.length;
+
+document.getElementById('itemCount').textContent    = itemCount + ' items';
+document.getElementById('totalDisplay').textContent = '₹' + total;
+document.getElementById('totalValue').textContent   = '₹' + total;
+document.getElementById('totalSubline').textContent = itemCount + ' thoughtfully selected items in this pack';
+
+/* Render item cards */
+const grid = document.getElementById('productList');
+
+packData.items.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'item-card';
+  card.style.animationDelay = (0.05 + i * 0.06) + 's';
+
+  card.innerHTML = `
+    <div class="item-icon">${item[3]}</div>
+    <div class="item-name">${item[0]}</div>
+    <div class="item-qty">⚖️ &nbsp;${item[1]}</div>
+    <div class="item-price">
+      <div>
+        <div class="price-label">Price</div>
+        <div class="price-tag">₹${item[2]}</div>
+      </div>
+    </div>
+  `;
+
+  grid.appendChild(card);
+});
+
+/* ── PAYMENT ───────────────────────────────────── */
+function goToAddress(){
+  localStorage.setItem("selectedItems", JSON.stringify(packData.items));
+  window.location.href = "address.html";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Cramp Crave</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET & VARIABLES ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:       #C8102E;
+  --red-deep:  #96001A;
+  --red-soft:  #E03050;
+  --red-pale:  #FFF2F4;
+  --red-light: #FDEAED;
+  --red-blush: #FAD7DC;
+  --green:     #1a7a4a;
+  --green-bg:  #e6f9f0;
+  --green-mid: #2a9d6a;
+  --green-border: rgba(26,122,74,0.2);
+  --white:     #FFFFFF;
+  --border:    rgba(200,16,46,0.14);
+  --text-dark: #2E0A14;
+  --text-soft: #AA6070;
+  --text-mid:  #7A2030;
+  --shadow:    0 28px 90px rgba(200,16,46,0.16);
+  --ease:      0.42s cubic-bezier(0.16,1,0.3,1);
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--red-pale) 0%, var(--white) 55%, var(--red-light) 100%);
+  position: relative; overflow: hidden; padding: 2rem;
+}
+
+/* Dot pattern */
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(200,16,46,0.06) 1.5px, transparent 1.5px);
+  background-size: 24px 24px; pointer-events: none; z-index: 0;
+}
+
+/* Blobs */
+.blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+
+.blob-1 {
+  width: 500px; height: 500px; top: -150px; right: -150px;
+  background: radial-gradient(circle, var(--red-blush) 0%, transparent 68%);
+  animation: floatBlob 9s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 380px; height: 380px; bottom: -120px; left: -120px;
+  background: radial-gradient(circle, var(--red-light) 0%, transparent 70%);
+  animation: floatBlob 11s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+  width: 280px; height: 280px; top: 40%; left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(26,122,74,0.05) 0%, transparent 70%);
+  animation: floatBlob 8s ease-in-out infinite 1.5s;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%       { transform: translate(-14px,14px) scale(1.05); }
+}
+
+/* ── CARD ──────────────────────────────────────── */
+.card {
+  position: relative; z-index: 1;
+  background: var(--white);
+  width: 100%; max-width: 500px;
+  border-radius: 34px;
+  padding: 4rem 3.2rem 3.2rem;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  animation: slideUp 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0; transform: translateY(28px);
+}
+
+/* Green top accent */
+.card::before {
+  content: ''; position: absolute; top: 0; left: 15%; right: 15%;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--green-mid), transparent);
+  border-radius: 0 0 3px 3px;
+}
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ICON ──────────────────────────────────────── */
+.icon-wrap {
+  position: relative; width: 110px; height: 110px;
+  margin: 0 auto 2.2rem;
+}
+
+.icon-ring {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: var(--green-bg); border: 2px solid var(--green-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px;
+  animation: popIn 0.65s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  position: relative; z-index: 1;
+}
+
+/* Ripples */
+.icon-ring::before {
+  content: ''; position: absolute; inset: -12px; border-radius: 50%;
+  border: 2px solid rgba(26,122,74,0.12);
+  animation: ripple 2.4s ease-out infinite 1s;
+}
+
+.icon-ring::after {
+  content: ''; position: absolute; inset: -24px; border-radius: 50%;
+  border: 1.5px solid rgba(26,122,74,0.06);
+  animation: ripple 2.4s ease-out infinite 1.5s;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Confetti */
+.confetti { position: absolute; border-radius: 50%; animation: confettiFly 1.3s ease-out forwards; opacity: 0; }
+.confetti:nth-child(1) { width:9px; height:9px; background:var(--red);      top:50%; left:50%; animation-delay:0.5s;  --tx:-68px; --ty:-62px; }
+.confetti:nth-child(2) { width:8px; height:8px; background:var(--green-mid);top:50%; left:50%; animation-delay:0.6s;  --tx: 62px; --ty:-68px; }
+.confetti:nth-child(3) { width:9px; height:9px; background:var(--red-soft); top:50%; left:50%; animation-delay:0.7s;  --tx:-56px; --ty: 62px; }
+.confetti:nth-child(4) { width:7px; height:7px; background:#f4c430;         top:50%; left:50%; animation-delay:0.55s; --tx: 68px; --ty: 56px; }
+.confetti:nth-child(5) { width:6px; height:6px; background:var(--red-blush);top:50%; left:50%; animation-delay:0.65s; --tx:  0px; --ty:-78px; }
+.confetti:nth-child(6) { width:6px; height:6px; background:var(--green);    top:50%; left:50%; animation-delay:0.75s; --tx: 78px; --ty:  0px; }
+.confetti:nth-child(7) { width:5px; height:5px; background:var(--red-deep); top:50%; left:50%; animation-delay:0.58s; --tx:-78px; --ty: 22px; }
+.confetti:nth-child(8) { width:5px; height:5px; background:#f4c430;         top:50%; left:50%; animation-delay:0.72s; --tx: 28px; --ty:-75px; }
+
+@keyframes confettiFly {
+  0%   { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(0.2) rotate(360deg); }
+}
+
+/* ── HEADING ───────────────────────────────────── */
+.success-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 500; color: var(--green);
+  margin-bottom: 0.3rem; line-height: 1.2;
+}
+
+.success-title::after { content: ' ✦'; font-size: 17px; opacity: 0.4; }
+
+.success-sub {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 15px; color: var(--text-soft); margin-bottom: 2rem;
+}
+
+/* Divider */
+.divider {
+  width: 50px; height: 1.5px; border-radius: 2px; opacity: 0.4;
+  background: linear-gradient(90deg, var(--green), var(--green-mid));
+  margin: 0 auto 2rem;
+}
+
+/* ── ORDER ID CHIP ─────────────────────────────── */
+.order-id-wrap {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--green-bg), rgba(230,249,240,0.6));
+  border: 1.5px solid var(--green-border);
+  border-radius: 18px; padding: 14px 24px;
+  margin-bottom: 2rem; cursor: pointer;
+  transition: var(--ease); position: relative; overflow: hidden;
+}
+
+.order-id-wrap:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(26,122,74,0.15); }
+
+.order-id-icon { font-size: 20px; flex-shrink: 0; }
+
+.order-id-inner { text-align: left; }
+
+.order-id-label {
+  font-size: 9px; font-weight: 700; color: var(--green);
+  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 2px;
+}
+
+.order-id-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 500; color: var(--green);
+  letter-spacing: 1px;
+}
+
+.copy-hint {
+  font-size: 10px; color: var(--green); opacity: 0.6;
+  margin-left: auto; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0;
+  padding-left: 8px;
+}
+
+/* ── INFO NOTE ─────────────────────────────────── */
+.info-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--green-bg); border: 1.5px solid var(--green-border);
+  border-radius: 16px; padding: 14px 18px; margin-bottom: 2rem; text-align: left;
+}
+
+.info-note span:first-child { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+.info-note p { font-size: 13px; color: var(--green); font-weight: 500; line-height: 1.7; }
+
+/* ── BRAND STRIP ───────────────────────────────── */
+.brand-strip {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.brand-logo {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; box-shadow: 0 4px 14px rgba(200,16,46,0.3);
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 600; color: var(--red-deep);
+}
+
+.brand-name em { font-style: italic; font-size: 13px; color: var(--text-soft); display: block; font-weight: 300; }
+
+/* ── BUTTONS ───────────────────────────────────── */
+.btn-group { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-soft) 100%);
+  color: white; border: none; border-radius: var(--radius-pill, 999px);
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 12px 40px rgba(200,16,46,0.38); transition: var(--ease);
+  position: relative; overflow: hidden; cursor: pointer;
+}
+
+.btn-primary::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 22px 58px rgba(200,16,46,0.54); }
+.btn-primary:hover::before { left: 130%; }
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px;
+  background: var(--white); color: var(--red);
+  border: 1.5px solid var(--border); border-radius: 999px;
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(200,16,46,0.08); transition: var(--ease);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px); color: var(--red-deep);
+  border-color: rgba(200,16,46,0.28); box-shadow: 0 12px 40px rgba(200,16,46,0.14);
+}
+
+/* Copy toast */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--green); color: white;
+  font-size: 13px; font-weight: 600; padding: 10px 22px;
+  border-radius: 999px; box-shadow: 0 8px 30px rgba(26,122,74,0.3);
+  opacity: 0; transition: all 0.35s ease; pointer-events: none; z-index: 999;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="card">
+
+  <!-- Success icon + confetti -->
+  <div class="icon-wrap">
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="icon-ring">🎉</div>
+  </div>
+
+  <!-- Heading -->
+  <div class="success-title">Payment Successful!</div>
+  <p class="success-sub">— your order has been confirmed</p>
+
+  <div class="divider"></div>
+
+  <!-- Brand -->
+  <div class="brand-strip">
+    <div class="brand-logo">🌸</div>
+    <div class="brand-name">
+      Cramp Crave
+      <em>Care Through Nutrition</em>
+    </div>
+  </div>
+
+  <!-- Order ID -->
+  <div class="order-id-wrap" onclick="copyOrderId()" title="Click to copy">
+    <span class="order-id-icon">🧾</span>
+    <div class="order-id-inner">
+      <div class="order-id-label">Order ID</div>
+      <div class="order-id-value" id="orderID">—</div>
+    </div>
+    <span class="copy-hint">Copy</span>
+  </div>
+
+  <!-- Info note -->
+  <div class="info-note">
+    <span>🌸</span>
+    <p>Thank you! Your Cramp Crave pack is being lovingly prepared and will be delivered to you soon.</p>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-group">
+    <a href="order_history.php" class="btn-primary">📦 &nbsp;View My Orders ✦</a>
+    <a href="packages.php" class="btn-secondary">← Back to Packages</a>
+  </div>
+
+</div>
+
+<!-- Copy toast -->
+<div class="toast" id="toast">✓ &nbsp;Order ID copied!</div>
+
+<script>
+
+/* Generate order ID */
+const orderId = "CRAMP" + Math.floor(Math.random() * 100000);
+document.getElementById("orderID").textContent = orderId;
+
+/* Copy to clipboard */
+function copyOrderId(){
+  navigator.clipboard.writeText(orderId).then(() => {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2200);
+  });
+}
+
+</script>
+</body>
+</html>
